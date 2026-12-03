@@ -66,7 +66,13 @@ function SaveButton({ item }) {
 
     function handleSaveClick() {
         if (saved) {
-            setShowSavedMenu(prev => !prev);
+            if (showSavedMenu || showPicker) {
+                setShowSavedMenu(false);
+                setShowPicker(false);
+                setNewBoardName('');
+            } else {
+                setShowSavedMenu(true);
+            }
             return;
         }
         if (!session) {

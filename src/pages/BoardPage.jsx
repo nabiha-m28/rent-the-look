@@ -237,10 +237,12 @@ function BoardPage() {
                       />
                     </div>
                   </div>
-                  <div className="product-meta" href={d.url} target="_blank" rel="noopener noreferrer">
+                  <div className="product-meta">
                     <span className="product-site">{d.site}</span>
 
-                    <h3 className="product-name">{d.name}</h3>
+                    <h3 className="product-name">
+                      <a className="card-link" href={d.url} target="_blank" rel="noopener noreferrer">{d.name}</a>
+                    </h3>
 
                     {(d.size || d.availableSizes?.length > 0) && (
                       <div className="product-sizes">
